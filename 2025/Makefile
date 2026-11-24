@@ -5,7 +5,9 @@ COMPOSE := docker compose -f "$(YEAR_DIR)docker-compose.yml"
 DAY ?= 01
 PART ?= 1
 DATA ?= data-set
-PSQL := $(COMPOSE) exec -T postgres psql -X -v ON_ERROR_STOP=1 -v data="$(DATA)" -U aoc -d aoc2025
+STATEMENT_TIMEOUT ?= 15s
+PSQL_PGOPTIONS := -c statement_timeout=$(STATEMENT_TIMEOUT)
+PSQL := $(COMPOSE) exec -T -e PGOPTIONS="$(PSQL_PGOPTIONS)" postgres psql -X -v ON_ERROR_STOP=1 -v data="$(DATA)" -U aoc -d aoc2025
 
 .PHONY: help up down logs psql init run part1 part2 check-day FORCE
 
@@ -22,7 +24,10 @@ help:
 		'make day-01 PART=1       Shortcut for running a day' \
 		'' \
 		'DATA selects the input file (default data-set):' \
-		'make part1 DAY=01 DATA=example   Use day-01/example.dat'
+		'make part1 DAY=01 DATA=example   Use day-01/example.dat' \
+		'' \
+		'STATEMENT_TIMEOUT limits each SQL statement (default 15s):' \
+		'make run DAY=01 STATEMENT_TIMEOUT=5min'
 
 up:
 	$(COMPOSE) up -d --wait postgres
@@ -34,7 +39,7 @@ logs:
 	$(COMPOSE) logs postgres
 
 psql: init
-	$(COMPOSE) exec -e PGOPTIONS="-c search_path=day_$(DAY),public" postgres \
+	$(COMPOSE) exec -e PGOPTIONS="$(PSQL_PGOPTIONS) -c search_path=day_$(DAY),public" postgres \
 		psql -X -U aoc -d aoc2025 -v PROMPT1='day_$(DAY)=# '
 
 check-day:
