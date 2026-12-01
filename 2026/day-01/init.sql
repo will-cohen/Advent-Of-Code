@@ -2,14 +2,14 @@
 -- Safe to rerun: drops and recreates the day_01 schema.
 --
 -- The psql variable :data selects the input file (without .dat), e.g.
---   make init DAY=01 DATA=example
+--   make init YEAR=2026 DAY=01 DATA=example
 -- It defaults to data-set when not provided.
 
 \if :{?data}
 \else
     \set data data-set
 \endif
-\set input_path '/aoc/day-01/' :data '.dat'
+\set input_path '/aoc/2026/day-01/' :data '.dat'
 
 DROP SCHEMA IF EXISTS day_01 CASCADE;
 CREATE SCHEMA day_01;

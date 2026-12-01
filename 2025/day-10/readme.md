@@ -99,5 +99,5 @@ per machine, regardless of the target magnitudes. The subsequent search reuses
 those subsets and needs only as many levels as the largest target has binary
 digits; it does not enumerate every full press-count vector.
 
-Run `make run DAY=10 PART=2 DATA=example` for the example answer of **33**, or
-`make run DAY=10 PART=2` for the puzzle input.
+Run `make run YEAR=2025 DAY=10 PART=2 DATA=example` for the example answer of **33**, or
+`make run YEAR=2025 DAY=10 PART=2` for the puzzle input.
