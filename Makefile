@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 
 ROOT_DIR := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
-YEAR ?= 2025
+YEAR ?= 2026
 
 .PHONY: help up down logs psql init run part1 part2 FORCE
 
