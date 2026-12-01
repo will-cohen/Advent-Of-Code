@@ -8,30 +8,13 @@ WITH id_counts AS (
     FROM day_01.containers AS containers
     GROUP BY containers.id
 ),
-ranked_ids AS (
-    -- Rank IDs from least to most common. ROW_NUMBER is a window function: it
-    -- numbers rows 1, 2, 3, ... in the OVER (ORDER BY ...) order. The id
-    -- tiebreaker keeps the ranking deterministic if counts are equal.
-    SELECT
-        id_counts.id,
-        ROW_NUMBER() OVER (
-            ORDER BY id_counts.occurrences ASC, id_counts.id DESC
-        ) AS rarity_rank
-    FROM id_counts AS id_counts
-),
 bottom_three AS (
-    -- Keep only the three least common IDs.
-    SELECT ranked_ids.id
-    FROM ranked_ids AS ranked_ids
-    WHERE ranked_ids.rarity_rank <= 3
+    -- Keep the three least common IDs, preferring higher IDs when counts tie.
+    SELECT id
+    FROM id_counts
+    ORDER BY occurrences ASC, id DESC
+    LIMIT 3
 )
--- PostgreSQL has no built-in product aggregate, so multiply the three rows
--- together with a CROSS JOIN: each table contributes one row per ID, and the
--- rank filters pick a different ID from each copy.
-SELECT first_id.id * second_id.id * third_id.id AS answer
-FROM ranked_ids AS first_id
-CROSS JOIN ranked_ids AS second_id
-CROSS JOIN ranked_ids AS third_id
-WHERE first_id.rarity_rank = 1
-  AND second_id.rarity_rank = 2
-  AND third_id.rarity_rank = 3;
+SELECT day_01.product(id) AS answer
+FROM bottom_three
+HAVING COUNT(*) = 3; -- No answer unless there are three distinct IDs.

@@ -28,3 +28,10 @@ SELECT
     raw.line_no,
     raw.id_text::bigint AS id
 FROM day_01.raw AS raw;
+
+-- Start at 1; int8mul multiplies the running bigint product by each input ID.
+CREATE AGGREGATE day_01.product(bigint) (
+    SFUNC = pg_catalog.int8mul,
+    STYPE = bigint,
+    INITCOND = '1'
+);

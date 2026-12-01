@@ -18,6 +18,10 @@ docker-compose.yml          # Single PostgreSQL service shared by all years
 
 # SQL Language Features
 
+* **`CREATE AGGREGATE`** defines how to combine a group of rows into one
+  value. [2026 Day 1](2026/day-01/init.sql) defines `product(bigint)` with a
+  starting value of `1` and a transition function that multiplies the running
+  product by each ID. Both parts select three IDs by frequency before calling it.
 * **`CROSS JOIN`** combines every row from its left input with every row from
   its right input (a Cartesian product). Use it when every pairing is
   meaningful, such as combining each current selection state with the
