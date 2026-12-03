@@ -89,16 +89,19 @@ Your job is once again to count squares, but now, you'll need to include squares
 .....
 .....
 #...#
+
 .#...
 ....#
 .....
 #....
 ...#.
+
 ..#..
 .....
 #...#
 .....
 ..#..
+
 ....#..
 .......
 #......
@@ -106,6 +109,7 @@ Your job is once again to count squares, but now, you'll need to include squares
 ......#
 .......
 ..#....
+
 These maps each contain 6 squares (four small squares, a medium square, and a large square):
 
 #..#..#
@@ -115,6 +119,7 @@ These maps each contain 6 squares (four small squares, a medium square, and a la
 .......
 .......
 #..#..#
+
 ..#....
 ....#..
 .#....#
@@ -122,6 +127,7 @@ These maps each contain 6 squares (four small squares, a medium square, and a la
 #....#.
 ..#....
 ....#..
+
 This map contains 5 squares:
 
 #.###
@@ -129,6 +135,7 @@ This map contains 5 squares:
 ##.##
 .#.#.
 .##.#
+
 This map contains 196 squares:
 
 #######
@@ -138,4 +145,5 @@ This map contains 196 squares:
 #######
 #######
 #######
+
 Analyze your map again. Allowing for rotated squares, how many squares does the map contain?
