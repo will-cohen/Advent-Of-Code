@@ -28,7 +28,14 @@ CREATE TABLE day_09.tile_types (
     down       boolean,
     "left"     boolean,
     "right"    boolean,
-    print_time integer
+    print_time integer,
+    -- The directions a trace connects to as bits: up 1, down 2, left 4, right 8.
+    mask       integer GENERATED ALWAYS AS (
+        CASE WHEN up      THEN 1 ELSE 0 END
+        + CASE WHEN down    THEN 2 ELSE 0 END
+        + CASE WHEN "left"  THEN 4 ELSE 0 END
+        + CASE WHEN "right" THEN 8 ELSE 0 END
+    ) STORED
 );
 
 INSERT INTO day_09.tile_types (tile, up, down, "left", "right", print_time) VALUES
@@ -64,6 +71,18 @@ SELECT
     chars.tile
 FROM day_09.raw AS raw
 CROSS JOIN LATERAL regexp_split_to_table(raw.line_text, '') WITH ORDINALITY AS chars(tile, col_no);
+
+-- The board's size. Every row must be the same width, so that the cell below
+-- or above another is always width cells away.
+CREATE TABLE day_09.dimensions (
+    height        integer NOT NULL,
+    width         integer NOT NULL,
+    shortest_line integer NOT NULL CHECK (shortest_line = width)
+);
+
+INSERT INTO day_09.dimensions (height, width, shortest_line)
+SELECT count(*), max(length(line_text)), min(length(line_text))
+FROM day_09.raw;
 
 UPDATE day_09.cells AS cell
 SET up_cell    = (SELECT n.cell_no FROM day_09.cells AS n WHERE n.row_no = cell.row_no - 1 AND n.col_no = cell.col_no),
